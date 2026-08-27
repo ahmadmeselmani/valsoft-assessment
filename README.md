@@ -92,7 +92,9 @@ key), neither belongs in version control.
   node's output; `escalation_flag` should be a boolean, not the string `"true"`.
 - **429 from Gemini** — free-tier rate limit. Raise `delayBetweenBatches` on the
   `Classify & Enrich` node above 4500ms.
-- **(Option B) `EACCES` on `n8n-data/` or `data/`** — rootless Podman maps the
-  container's user to a subuid range, not your host UID. Fix with
-  `podman unshare chown -R <container-uid> n8n-data data`, then
-  `podman compose up -d` again.
+- **(Option B) `EACCES` on `n8n-data/` or `data/`** — shouldn't happen. The
+  compose file runs the container as root (`user: "0:0"`) specifically so
+  rootless Podman/Docker never fights you over bind-mount ownership, on any
+  machine. If you still hit this, `podman compose down`, delete `n8n-data/`
+  and `data/` with a normal `rm -rf` (no `sudo`/`podman unshare` needed — files
+  are owned by your regular user), and `podman compose up -d` again.

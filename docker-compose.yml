@@ -3,9 +3,11 @@ services:
     image: docker.io/n8nio/n8n:latest
     container_name: arcvault-n8n
     restart: unless-stopped
+    user: "0:0"
     ports:
       - "5678:5678"
     environment:
+      - N8N_USER_FOLDER=/home/node
       - TZ=America/Toronto
       - GENERIC_TIMEZONE=America/Toronto
       - N8N_SECURE_COOKIE=false
