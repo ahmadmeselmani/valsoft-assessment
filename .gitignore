@@ -1,0 +1,11 @@
+# Secrets
+.env
+
+# n8n runtime state: encryption key, credential DB, executions, logs
+n8n-data/
+
+# Generated output, not source
+data/
+
+__pycache__/
+*.pyc
